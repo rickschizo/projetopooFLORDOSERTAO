@@ -1,0 +1,69 @@
+PROJETO FINAL DE POO - GRUPO 9: FLORICULTURA FLOR DO SERTAO
+IFRN - Campus Sao Paulo do Potengi
+Curso: Tecnico em Informatica para Internet | Turma: InfoWeb 2V | Periodo: 2026.2
+Disciplina: Programacao Orientada a Objetos | Professora: Fernanda Ligia
+
+INTEGRANTES
+  Integrante 1: ______________________________
+  Integrante 2: ______________________________
+  Integrante 3: ______________________________
+
+SOBRE O SISTEMA
+  Programa com janela (Python + PySide6 + Qt Designer) para a Floricultura
+  Flor do Sertao. Permite:
+    - cadastrar flores avulsas e arranjos (tamanho P, M ou G) e remover itens;
+    - buscar itens do catalogo pelo nome;
+    - montar pedidos com varios itens, com 5% de desconto no Pix;
+    - ver o total vendido;
+    - guardar catalogo e pedidos em arquivo (catalogo.txt e pedidos.txt),
+      que sao criados sozinhos na pasta do projeto.
+
+COMO EXECUTAR (e assim que a professora vai testar)
+  Dentro da pasta floricultura, no terminal:
+
+  Windows:
+      python -m venv .venv
+      .venv\Scripts\activate
+      pip install -r requirements.txt
+      python main.py
+
+  Linux / macOS:
+      python -m venv .venv
+      source .venv/bin/activate
+      pip install -r requirements.txt
+      python main.py
+
+  Para testar so o modelo, no terminal (sem abrir a janela):
+      python teste_modelo.py
+
+  Se instalarem outra biblioteca, gerem o requirements.txt de novo:
+      pip freeze > requirements.txt
+
+ORGANIZACAO DAS PASTAS
+  floricultura/
+    modelo/
+      __init__.py
+      excecoes.py        FloriculturaError + 6 excecoes
+      item_flor.py       ItemFlor (abstrata), FlorAvulsa, Arranjo
+      pedido.py          ItemPedido, Pedido
+      floricultura.py    Floricultura (catalogo e arquivos)
+    telas/
+      janela_floricultura.ui   tela feita no Qt Designer
+    imagens/
+      logo.png           logomarca
+      seta_baixo.png     setinhas usadas no estilo da tela
+      seta_cima.png
+    main.py              carrega a tela e liga os botoes
+    teste_modelo.py      testa o modelo no terminal
+    requirements.txt     bibliotecas do projeto
+    LEIAME.txt           este arquivo
+
+OBSERVACOES
+  - O pacote modelo/ nao importa nada do PySide6; so o main.py conhece a tela.
+  - Na pagina Pedidos, a lista de itens do pedido se chama lst_itens_pedido
+    (o Qt Designer nao deixa dois objetos com o mesmo nome na mesma tela, e
+    lst_itens ja e a lista do Catalogo).
+  - Para testar a persistencia: cadastre 2 flores e 1 arranjo, feche e abra o
+    programa (eles continuam la, com o tamanho); depois apague o catalogo.txt
+    e abra de novo (o programa abre vazio, sem erro).
+  - A pasta .venv nao vai no .zip.

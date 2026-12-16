@@ -10,7 +10,7 @@ class ItemPedido:
     """Uma linha do pedido. Guarda só a referência ao item (associação)."""
 
     def __init__(self, item, quantidade):
-        item.calcular_valor(quantidade)  # valida a quantidade
+        item.calcular_valor(quantidade) 
         self.item = item
         self.quantidade = quantidade
 

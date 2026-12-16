@@ -17,14 +17,13 @@ from modelo.floricultura import Floricultura
 from modelo.item_flor import Arranjo, FlorAvulsa, formatar_moeda
 from modelo.pedido import Pedido
 
-# Trabalha dentro da pasta do projeto: os arquivos (.txt, imagens, .ui) são achados por caminho curto.
 os.chdir(Path(__file__).resolve().parent)
 
 
 class JanelaFloricultura:
     def __init__(self):
         self.loja = Floricultura("Flor do Sertão", "catalogo.txt", "pedidos.txt")
-        ignoradas = self.loja.carregar_catalogo()  # roda ao abrir o programa
+        ignoradas = self.loja.carregar_catalogo() 
         self.pedido = self.loja.novo_pedido()
 
         arquivo = QFile("telas/janela_floricultura.ui")
@@ -36,8 +35,8 @@ class JanelaFloricultura:
         j.lbl_nome_floricultura.setText(self.loja.nome_floricultura)
         j.lbl_boas_vindas.setText(f"Bem-vindo à Floricultura {self.loja.nome_floricultura}")
         j.cmb_pagamento.clear()
-        j.cmb_pagamento.addItems(Pedido.FORMAS_PAGAMENTO)  # mesma ordem da tupla
-        j.cmb_tamanho.setEnabled(False)  # tamanho só vale para arranjo
+        j.cmb_pagamento.addItems(Pedido.FORMAS_PAGAMENTO) 
+        j.cmb_tamanho.setEnabled(False) 
 
         # menu lateral e atalhos (0 = início, 1 = catálogo, 2 = pedidos)
         self.botoes_menu = [j.btn_menu_inicio, j.btn_menu_itens, j.btn_menu_pedidos]
@@ -67,10 +66,10 @@ class JanelaFloricultura:
     def avisar(self, mensagem):
         QMessageBox.warning(self.janela, "Atenção", mensagem)
 
-    # ---------- navegação e atualização ----------
+    #navegação e atualização
     def mostrar_pagina(self, indice):
         self.janela.stk_paginas.setCurrentIndex(indice)
-        self.botoes_menu[indice].setChecked(True)  # destaca o botão (vale também para os atalhos)
+        self.botoes_menu[indice].setChecked(True) 
         self.atualizar()
 
     def atualizar(self):
@@ -83,10 +82,10 @@ class JanelaFloricultura:
         self.atualizar_lista_itens()
         j.cmb_item.clear()
         for item in self.loja.listar_catalogo():
-            j.cmb_item.addItem(str(item), item.get_codigo())  # o código fica guardado no item do combo
+            j.cmb_item.addItem(str(item), item.get_codigo())
         self.atualizar_pedido()
 
-    # ---------- página Catálogo ----------
+    #página Catálogo
     def cadastrar_item(self):
         j = self.janela
         codigo, nome = j.txt_codigo.text().strip(), j.txt_nome.text().strip()
@@ -136,7 +135,7 @@ class JanelaFloricultura:
         self.loja.salvar_catalogo()
         self.atualizar()
 
-    # ---------- página Pedidos ----------
+    #página Pedidos
     def atualizar_pedido(self):
         j = self.janela
         j.lst_itens_pedido.clear()
@@ -179,12 +178,12 @@ class JanelaFloricultura:
 
     def finalizar_pedido(self):
         cliente = self.janela.txt_cliente.text().strip()
-        if cliente == "" and self.pedido.itens:  # pedido sem itens: o modelo avisa (PedidoVazioError)
+        if cliente == "" and self.pedido.itens:
             self.avisar("Informe o nome do cliente.")
             return
         self.pedido.cliente = cliente
         try:
-            self.loja.registrar_pedido(self.pedido)  # valida e grava no pedidos.txt
+            self.loja.registrar_pedido(self.pedido) 
         except FloriculturaError as erro:
             self.avisar(str(erro))
             return
@@ -201,13 +200,13 @@ class JanelaFloricultura:
         j.txt_cliente.clear()
         j.spn_quantidade.setValue(1)
         j.cmb_pagamento.blockSignals(True)
-        j.cmb_pagamento.setCurrentIndex(0)  # a primeira forma, igual ao Pedido novo
+        j.cmb_pagamento.setCurrentIndex(0) 
         j.cmb_pagamento.blockSignals(False)
         self.atualizar()
 
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    app.setStyle("Fusion")  # aparência igual em Windows, Linux e macOS
-    sistema = JanelaFloricultura()  # precisa ficar guardado numa variável
+    app.setStyle("Fusion") 
+    sistema = JanelaFloricultura() 
     sys.exit(app.exec())

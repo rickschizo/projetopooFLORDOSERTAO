@@ -20,9 +20,9 @@ class ItemFlor(ABC):
     """Classe abstrata: só as filhas (FlorAvulsa e Arranjo) podem ser criadas."""
 
     def __init__(self, codigo, nome, preco):
-        self.__codigo = codigo.strip().replace(";", ",")  # ';' separa os campos do arquivo
+        self.__codigo = codigo.strip().replace(";", ",") 
         self.__nome = nome.strip().replace(";", ",")
-        self.set_preco(preco)  # reaproveita a validação
+        self.set_preco(preco) 
 
     def get_codigo(self):
         return self.__codigo

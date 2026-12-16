@@ -10,12 +10,12 @@ class Floricultura:
     def __init__(self, nome_floricultura="Flor do Sertão",
                  arquivo_catalogo="catalogo.txt", arquivo_pedidos="pedidos.txt"):
         self.nome_floricultura = nome_floricultura
-        self.__catalogo = {}  # {codigo: item}
+        self.__catalogo = {}  
         self.pedidos = []
         self.__arquivo_catalogo = arquivo_catalogo
         self.__arquivo_pedidos = arquivo_pedidos
 
-    # ---------- catálogo ----------
+    #catálogo
     def cadastrar_item(self, item):
         if item.get_codigo() in self.__catalogo:
             raise ItemDuplicadoError(item.get_codigo())
@@ -27,7 +27,7 @@ class Floricultura:
         return self.__catalogo[codigo]
 
     def remover_item(self, codigo):
-        self.buscar_item(codigo)  # lança ItemNaoEncontradoError se não existir
+        self.buscar_item(codigo) 
         del self.__catalogo[codigo]
 
     def listar_catalogo(self):
@@ -37,7 +37,7 @@ class Floricultura:
         texto = texto.strip().lower()
         return [i for i in self.__catalogo.values() if texto in i.get_nome().lower()]
 
-    # ---------- pedidos ----------
+    #pedidos
     def __ler_pedidos(self):
         """Campos de cada linha do pedidos.txt (lista vazia se o arquivo não existe)."""
         try:
@@ -61,7 +61,7 @@ class Floricultura:
         self.salvar_pedido(pedido)
         self.pedidos.append(pedido)
 
-    # ---------- arquivos ----------
+    #arquivos
     def salvar_catalogo(self):
         with open(self.__arquivo_catalogo, "w", encoding="utf-8") as arquivo:
             for item in self.__catalogo.values():
@@ -74,14 +74,14 @@ class Floricultura:
             with open(self.__arquivo_catalogo, "r", encoding="utf-8") as arquivo:
                 linhas = arquivo.readlines()
         except FileNotFoundError:
-            return 0  # sem arquivo: começa vazio
+            return 0 
 
         ignoradas = 0
         codigos_lidos = set()
         for linha in linhas:
             campos = linha.strip().split(";")
             if campos == [""]:
-                continue  # linha em branco
+                continue 
             try:
                 if campos[3] == "avulsa":
                     item = FlorAvulsa(campos[0], campos[1], float(campos[2]))
